@@ -1,8 +1,5 @@
 const API_ROOT = `https://ac-planner.herokuapp.com/api/v1`; //`http://localhost:3000/api/v1`;
 // 
-const NOOKIPEDIA_API_ROOT = `https://nookipedia.com/api`;
-const NOOKIPEDIA_API_KEY = '1df0466a-0645-4a04-a2e4-4c1b69b92c4b';
-
 const token = () => localStorage.getItem("token");
 
 const headers = () => {
@@ -103,13 +100,11 @@ const getTasks = (checklist_id) => {
   }).then((res) => res.json());
 };
 
-const getEventsToday = () => {
-  return fetch(`${NOOKIPEDIA_API_ROOT}/today/?api_key=${NOOKIPEDIA_API_KEY}`, {
-    headers: {
-      Accept: "application/json",
-    },
-  }).then((res) => res.json());
-};
+// Today's events come from the Nookipedia API, which needs a private key.
+// Anything in this app ends up in the public bundle (REACT_APP_* variables
+// included), so the request has to be made by the backend. Until the backend
+// has an endpoint for it, there are no events to show.
+const getEventsToday = () => Promise.resolve({});
 
 export const api = {
   auth: {
