@@ -12,7 +12,7 @@ Here's a video [demo](https://www.youtube.com/watch?v=lEGqJHjB6ck)
 1. Set up the [backend](https://github.com/123JackCole/acplanner_backend)
 2. Clone the repository
 3. Navigate your terminal directory inside of the cloned repo
-4. Run npm install
+4. Run npm install (needs Node 22.13 or newer in the 22 line, or Node 24+)
 5. Run npm start
 
 ---
@@ -23,7 +23,18 @@ Once everything is installed the pattern to open the site should be:
 
 1. Start Postgres
 2. Run rails s on to start the backend
-3. Run npm start on the frontend
+3. Run npm start on the frontend, then open the address it prints
+
+The development server talks to a backend at `http://localhost:3000/api/v1`. To use another one, set `VITE_API_ROOT` to its address, for example in a `.env.local` file. Every `VITE_` value ends up in the public bundle, so never put a key or password in one.
+
+---
+
+## Other Commands
+
+- `npm test` runs the tests (no backend needed)
+- `npm run lint` checks the code
+- `npm run build` creates the production build in `dist/`
+- `npm run deploy` builds and publishes to GitHub Pages
 
 ---
 
@@ -34,7 +45,8 @@ ActiveRecord,
 Rails,
 Postgres,
 Javascript, 
-React
+React,
+Vite
 
 ---
 

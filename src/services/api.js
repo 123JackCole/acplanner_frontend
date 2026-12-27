@@ -1,5 +1,11 @@
-const API_ROOT = `https://ac-planner.herokuapp.com/api/v1`; //`http://localhost:3000/api/v1`;
-// 
+// Set VITE_API_ROOT to use another backend. It ends up in the public bundle,
+// so it must only ever hold an address, never a key.
+const API_ROOT =
+  import.meta.env.VITE_API_ROOT ||
+  (import.meta.env.DEV
+    ? "http://localhost:3000/api/v1"
+    : "https://ac-planner.herokuapp.com/api/v1");
+
 const token = () => localStorage.getItem("token");
 
 const headers = () => {
@@ -57,7 +63,8 @@ const getCurrentUser = () => {
   return fetch(`${API_ROOT}/current_user`, {
     headers: headers(),
   }).then((res) => {
-    return res.json();
+    // An expired or invalid token gets a 401 whose body has no "error" field.
+    return res.ok ? res.json() : { error: "Not logged in" };
   });
 };
 
@@ -101,7 +108,7 @@ const getTasks = (checklist_id) => {
 };
 
 // Today's events come from the Nookipedia API, which needs a private key.
-// Anything in this app ends up in the public bundle (REACT_APP_* variables
+// Anything in this app ends up in the public bundle (VITE_* variables
 // included), so the request has to be made by the backend. Until the backend
 // has an endpoint for it, there are no events to show.
 const getEventsToday = () => Promise.resolve({});
